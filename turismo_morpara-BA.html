@@ -1,0 +1,2059 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morpará - O Legado do Velho Chico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* VARIÁVEIS E ESTILOS GLOBAIS                  */
+        /* ============================================ */
+        :root {
+            --bg-primary: #111111;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #FDFDFD;
+            --text-secondary: #b0b0b0;
+            --accent-gold: #D4AF37;
+            --accent-blue: #0047AB;
+            --glass-bg: rgba(17, 17, 17, 0.7);
+            --card-bg: #1f1f1f;
+        }
+
+        html.high-contrast {
+            --bg-primary: #000000;
+            --bg-secondary: #111111;
+            --text-primary: #FFFFFF;
+            --text-secondary: #CCCCCC;
+        }
+        
+        html.large-text {
+            font-size: 115%;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        main {
+            overflow: hidden; /* Evita barras de rolagem de animações */
+        }
+        
+        /* ============================================ */
+        /* CURSOR CUSTOMIZADO                           */
+        /* ============================================ */
+        .custom-cursor {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease-out, border-color 0.3s ease;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+        }
+
+        .custom-cursor.hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            border-color: #fff;
+        }
+
+        /* ============================================ */
+        /* PRÉ-CARREGADOR                               */
+        /* ============================================ */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-svg {
+            width: 300px;
+            height: 150px;
+            margin-bottom: 2rem;
+        }
+
+        .preloader-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            letter-spacing: 3px;
+            animation: pulse-text 2s infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 2px;
+            background: rgba(212, 175, 55, 0.2);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-bar::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            background: var(--accent-gold);
+            animation: loading 2s infinite;
+        }
+
+        @keyframes loading {
+            0% { left: -50%; }
+            100% { left: 100%; }
+        }
+
+        /* ============================================ */
+        /* HEADER                                       */
+        /* ============================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            transition: transform 0.3s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            letter-spacing: 4px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-primary);
+            padding: 0.6rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .action-btn.search-btn {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .action-btn.user-btn {
+            padding: 0.6rem;
+        }
+        .action-btn svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+        .action-btn:hover svg {
+            color: var(--accent-gold);
+        }
+
+        .perolas-badge {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 0.6rem 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* ============================================ */
+        /* HERO                                         */
+        /* ============================================ */
+        .hero {
+            height: 100vh;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: linear-gradient(rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%), url('https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763470351/Morpar%C3%A1_apuip2.jpg');
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 900px;
+            padding: 0 1rem;
+            animation: fade-in-up 1s ease;
+        }
+        
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .hotspot {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.4), transparent);
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            cursor: pointer;
+            animation: pulse-hotspot 2s infinite;
+            z-index: 5;
+        }
+        
+        .hotspot .hotspot-label {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .hotspot:hover .hotspot-label {
+            opacity: 1;
+        }
+
+        @keyframes pulse-hotspot {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* ============================================ */
+        /* SEÇÕES E CARDS                               */
+        /* ============================================ */
+        .section {
+            padding: 6rem 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .premium-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        .card-image-container {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(0, 71, 171, 0.1));
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-card:hover .card-image {
+            transform: scale(1.1);
+        }
+        
+        .card-image-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: rgba(212, 175, 55, 0.4);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-category {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .card-price {
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .card-tip {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-gold);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-details {
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-details:hover {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            transform: translateX(5px);
+        }
+
+        /* ============================================ */
+        /* MODAIS                                       */
+        /* ============================================ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 5000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 30px;
+            position: relative;
+            animation: modal-slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        @keyframes modal-slide-up {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(212, 175, 55, 0.2);
+            border: none;
+            color: var(--text-primary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            transform: rotate(90deg);
+        }
+        
+        /* Quick View Modal */
+        #quick-view-modal .modal-content {
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        
+        .modal-info {
+            padding: 2rem;
+            order: 2;
+        }
+        
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Galeria: Layout Padrão */
+        .modal-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            padding: 2rem;
+            max-height: 400px;
+            overflow-y: auto;
+            order: 1;
+        }
+
+        /* Galeria: Layout Imagem Única */
+        .modal-gallery.single-view {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            grid-template-columns: none;
+            background: #000;
+            max-height: 500px;
+            padding: 0;
+        }
+
+        .modal-gallery.single-view .modal-gallery-item {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .modal-gallery.single-view img {
+            width: 100%;
+            height: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 0;
+        }
+        
+        .modal-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* Booking Section */
+        .booking-container {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+        }
+        
+        .booking-title {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .booking-form {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .form-input {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-primary);
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .points-toggle {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .price-summary {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .price-row.total {
+            font-size: 1.25rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+        
+        .btn-book {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-book:hover {
+            background: #b59530;
+            transform: translateY(-2px);
+        }
+        
+        /* Traveler Panel Modal & Login Modal */
+        #painel-viajante-modal .modal-content, #login-modal .modal-content {
+            max-width: 700px;
+            padding: 0;
+        }
+        #login-modal .modal-content { max-width: 500px; padding: 0; }
+
+        /* Auth Tabs */
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .auth-tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .auth-tab.active {
+            color: var(--accent-gold);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+        .auth-form-container {
+            padding: 2.5rem;
+        }
+        .auth-input {
+            width: 100%;
+            background: var(--card-bg);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .auth-btn {
+            width: 100%;
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            font-weight: bold;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        .hidden-section { display: none; }
+        .visible-section { display: block; }
+        .forgot-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Painel Tabs */
+        .painel-tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 0 2rem;
+        }
+
+        .painel-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .painel-tab.active {
+            color: var(--accent-gold);
+            border-bottom-color: var(--accent-gold);
+        }
+
+        .painel-content { padding: 2.5rem; }
+        .painel-section { display: none; }
+        .painel-section.active { display: block; }
+        
+        .conversion-card {
+            background: linear-gradient(135deg, #2c2c2c, #1f1f1f);
+            border: 1px solid var(--accent-gold);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .conversion-rate {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        .conversion-value {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Command Palette Modal */
+        #command-palette-modal .modal-content {
+            max-width: 700px;
+            padding: 2rem;
+        }
+
+        /* Command Search Results Styles */
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: background 0.2s;
+            border-radius: 8px;
+        }
+        .search-result-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        .search-result-info h4 { color: var(--text-primary); font-size: 1rem; margin-bottom: 0.2rem; }
+        .search-result-info p { color: var(--text-secondary); font-size: 0.85rem; }
+
+
+        /* ============================================ */
+        /* SUPPORT SIDEBAR & CHAT                       */
+        /* ============================================ */
+        .support-toggle-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 6rem; /* To left of a11y btn */
+            width: 60px;
+            height: 60px;
+            background: var(--accent-blue);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 2000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .support-toggle-btn:hover { transform: scale(1.1); }
+
+        .support-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px; /* Hidden by default */
+            width: 380px;
+            height: 100vh;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 6000;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+        }
+        .support-sidebar.open { right: 0; }
+
+        .chat-header {
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header h3 { color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem; }
+        .chat-close-btn { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.5rem; }
+
+        .chat-body {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .chat-message {
+            max-width: 85%;
+            padding: 1rem;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .chat-message.bot {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-bottom-left-radius: 2px;
+            align-self: flex-start;
+        }
+        .chat-message.user {
+            background: var(--accent-blue);
+            color: white;
+            border-bottom-right-radius: 2px;
+            align-self: flex-end;
+        }
+
+        .chat-suggestions {
+            padding: 0 1.5rem 1rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .suggestion-btn {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .suggestion-btn:hover { background: var(--accent-gold); color: var(--bg-primary); }
+
+        .chat-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: rgba(0,0,0,0.2);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .chat-input {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.8rem;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+        }
+        .chat-send-btn {
+            background: var(--accent-gold);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* ============================================ */
+        /* WIDGETS E OUTROS                             */
+        /* ============================================ */
+        /* Accessibility Widget */
+        .accessibility-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 2000;
+        }
+        .accessibility-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gold);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            color: var(--bg-primary);
+        }
+        .accessibility-toggle:hover {
+            transform: scale(1.1);
+        }
+        .accessibility-menu {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            width: 280px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .accessibility-menu.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 4px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--text-secondary);
+            border-radius: 50%;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .toggle-switch.active::after {
+            background-color: var(--bg-primary);
+            transform: translateX(21px);
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(200px);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 1rem 2.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--accent-gold);
+            z-index: 6000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 5rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+
+        /* ============================================ */
+        /* RESPONSIVIDADE                               */
+        /* ============================================ */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+            }
+            .hero-title {
+                font-size: 4rem;
+            }
+            .section-title {
+                font-size: 3rem;
+            }
+            .action-btn.search-btn span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .custom-cursor { display: none; }
+            
+            header { padding: 1rem 5%; }
+            .logo { font-size: 1.5rem; }
+            .header-actions { gap: 0.5rem; }
+            .action-btn { padding: 0.5rem; }
+            .action-btn.search-btn { padding: 0.5rem; }
+            .action-btn.search-btn kbd { display: none; }
+            .perolas-badge { padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+
+            .hero-title { font-size: 3rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .hotspot { width: 40px; height: 40px; }
+
+            .section { padding: 4rem 5%; }
+            .section-title { font-size: 2.5rem; }
+            .section-subtitle { font-size: 1rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            
+            #quick-view-modal .modal-content {
+                grid-template-columns: 1fr;
+            }
+            .modal-info { order: 2; padding: 1.5rem; }
+            .modal-gallery { order: 1; padding: 1.5rem; }
+            .modal-title { font-size: 2rem; }
+            
+            .painel-tabs { padding: 0 1rem; }
+            .painel-tab { padding: 0.8rem 1rem; font-size: 0.9rem; }
+            .painel-content { padding: 1.5rem; }
+            
+            .support-sidebar { width: 100%; right: -100%; }
+            .support-toggle-btn { right: 1rem; bottom: 6rem; }
+            .accessibility-widget { bottom: 6rem; right: 1rem; }
+            .accessibility-toggle { width: 50px; height: 50px; font-size: 1.2rem; }
+            .support-toggle-btn { width: 50px; height: 50px; font-size: 1.2rem; bottom: 10rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="custom-cursor"></div>
+
+    <div id="preloader">
+        <svg class="preloader-svg" viewBox="0 0 300 150">
+            <path d="M 50 100 Q 100 50, 150 100 T 250 100" stroke="#D4AF37" stroke-width="3" fill="none" stroke-dasharray="400" stroke-dashoffset="400" style="animation: stroke-draw 2s ease-in-out infinite;"></path>
+             <style>@keyframes stroke-draw { to { stroke-dashoffset: 0; } }</style>
+        </svg>
+        <div class="preloader-text">CARREGANDO O LEGADO DO VELHO CHICO</div>
+        <div class="loading-bar"></div>
+    </div>
+
+    <header id="main-header">
+        <div class="header-container">
+            <div class="logo">MORPARÁ</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#historia">História</a></li>
+                    <li><a href="#turisticos">O que Fazer</a></li>
+                    <li><a href="#hospedagem">Hospedagem</a></li>
+                    <li><a href="#gastronomia">Gastronomia</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn search-btn" id="open-command-palette-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>
+                    <span class="hidden md:inline">Busca...</span>
+                    <kbd class="hidden md:inline-flex items-center px-2 py-1 ml-2 font-sans text-xs font-semibold text-gray-400 bg-gray-900 border border-gray-700 rounded-md">⌘K</kbd>
+                </button>
+                <div class="perolas-badge">
+                    <span>⭐</span>
+                    <span id="perolas-count">150</span>
+                </div>
+                <button class="action-btn user-btn" id="user-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <!-- Rio São Francisco: Parte inferior da tela -->
+            <div class="hotspot" style="top: 80%; left: 50%;" data-id="turistico-rio">
+                <div class="hotspot-label">Rio São Francisco</div>
+            </div>
+            <!-- Serra de Morpará: Horizonte ao fundo -->
+            <div class="hotspot" style="top: 25%; left: 50%;" data-id="turistico-serra">
+                <div class="hotspot-label">Serra de Morpará</div>
+            </div>
+            <!-- Praças Históricas: Meio da cena/lateral -->
+            <div class="hotspot" style="top: 55%; left: 25%;" data-id="turistico-pracas">
+                <div class="hotspot-label">Praças Históricas</div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">MORPARÁ</h1>
+                <p class="hero-subtitle">Onde o Rio encontra a Serra • O Legado do Velho Chico</p>
+            </div>
+        </section>
+
+        <div id="sections-container"></div>
+    </main>
+    
+    <footer id="footer">
+        <h3 class="logo" style="font-size: 2.5rem; margin-bottom: 1rem;">MORPARÁ</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 3rem; font-style: italic;">O Legado do Velho Chico</p>
+        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 2;">
+            <p><strong>Desenvolvimento:</strong> Walmir</p>
+            <p><strong>Colaboradores:</strong> Andreza, Keila, Vitória, Betiane</p>
+            <p style="margin-top: 1.5rem; opacity: 0.7;">
+                <strong>Agradecimentos Especiais:</strong><br>
+                Pousada Carneiro • Chácara Carlito • Hotel São Pedro • Pousada Isaura<br>
+                Bar e Restaurante Jiquitaia • Paulinho's Bar • Edilson Bar
+            </p>
+            <p style="margin-top: 2rem; font-size: 0.8rem;">
+                © 2024 Portal de Turismo de Morpará. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODAIS -->
+    <div class="modal" id="quick-view-modal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="modal-info">
+                <h2 class="modal-title" id="quick-view-title"></h2>
+                <p class="modal-description" id="quick-view-description"></p>
+                
+                <!-- BOOKING SECTION (HOTELS) -->
+                <div id="booking-section" class="booking-container" style="display: none;">
+                    <h3 class="booking-title">Faça sua Reserva</h3>
+                    <div class="booking-form">
+                        <div id="date-inputs" class="form-group">
+                            <label>Data de Entrada / Saída</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="date" id="check-in" class="form-input" style="flex: 1;">
+                                <input type="date" id="check-out" class="form-input" style="flex: 1;">
+                            </div>
+                        </div>
+                        
+                        <div class="points-toggle">
+                            <input type="checkbox" id="use-points" class="toggle-switch" style="width: 20px; height: 20px;">
+                            <div>
+                                <label for="use-points" style="font-weight: 600; cursor: pointer;">Usar meus Pontos de Desconto</label>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary);">Você tem <span id="user-points-display">150</span> pontos (R$ <span id="user-discount-display">1,50</span>)</p>
+                            </div>
+                        </div>
+
+                        <div class="price-summary">
+                            <div class="price-row">
+                                <span>Valor Unitário:</span>
+                                <span id="unit-price">R$ 0,00</span>
+                            </div>
+                            <div class="price-row" id="duration-row">
+                                <span>Diárias:</span>
+                                <span id="duration-days">1</span>
+                            </div>
+                            <div class="price-row" style="color: #ff4444; display: none;" id="discount-row">
+                                <span>Desconto (Pontos):</span>
+                                <span id="discount-value">- R$ 0,00</span>
+                            </div>
+                            <div class="price-row total">
+                                <span>Total:</span>
+                                <span id="total-price">R$ 0,00</span>
+                            </div>
+                        </div>
+                        
+                        <button id="confirm-booking-btn" class="btn-book">Confirmar Reserva</button>
+                    </div>
+                </div>
+
+                <!-- RESTAURANT CONTACT SECTION -->
+                <div id="restaurant-contact-section" class="booking-container" style="display: none;">
+                    <h3 class="booking-title">Faça sua Reserva</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Reservas exclusivas diretamente com o estabelecimento.</p>
+                    <div style="background: rgba(212, 175, 55, 0.1); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Ligue ou mande mensagem:</p>
+                        <a href="#" style="font-size: 1.5rem; color: var(--accent-gold); font-weight: 700; text-decoration: none; font-family: 'Playfair Display', serif;">+55 77 99988-7766</a>
+                        <button class="btn-book" style="margin-top: 1rem; background: #25D366; color: white;">Chamar no WhatsApp</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-gallery" id="quick-view-gallery"></div>
+        </div>
+    </div>
+    
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-target="login-section">Entrar</button>
+                <button class="auth-tab" data-target="register-section">Criar Conta</button>
+            </div>
+            
+            <div class="auth-form-container">
+                <!-- Login Section -->
+                <div id="login-section" class="visible-section">
+                    <h2 style="color: var(--accent-gold); margin-bottom: 1rem;">Bem-vindo de volta</h2>
+                    <form id="login-form">
+                        <input type="email" class="auth-input" placeholder="E-mail" required>
+                        <input type="password" class="auth-input" placeholder="Senha" required>
+                        <button type="submit" class="auth-btn">Acessar Painel</button>
+                    </form>
+                    <span class="forgot-link" id="link-forgot">Esqueci minha senha</span>
+                </div>
+
+                <!-- Register Section -->
+                <div id="register-section" class="hidden-section">
+                    <h2 style="color: var(--accent-gold); margin-bottom: 1rem;">Junte-se a nós</h2>
+                    <form id="register-form">
+                        <input type="text" class="auth-input" placeholder="Nome Completo" required>
+                        <input type="email" class="auth-input" placeholder="E-mail" required>
+                        <input type="password" class="auth-input" placeholder="Criar Senha" required>
+                        <button type="submit" class="auth-btn">Criar Conta</button>
+                    </form>
+                </div>
+
+                <!-- Recovery Section -->
+                <div id="recovery-section" class="hidden-section">
+                    <h2 style="color: var(--accent-gold); margin-bottom: 1rem;">Recuperar Senha</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">Digite seu e-mail para receber as instruções.</p>
+                    <form id="recovery-form">
+                        <input type="email" class="auth-input" placeholder="E-mail cadastrado" required>
+                        <button type="submit" class="auth-btn">Enviar</button>
+                    </form>
+                    <span class="forgot-link" id="link-back-login">Voltar ao Login</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="painel-viajante-modal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="painel-tabs">
+                <button class="painel-tab active" data-tab="carteira">Minha Carteira</button>
+                <button class="painel-tab" data-tab="conquistas">Conquistas</button>
+            </div>
+            <div class="painel-content">
+                <div class="painel-section active" id="tab-carteira">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1.5rem;">Conversão de Créditos</h3>
+                    <div class="conversion-card">
+                        <p class="conversion-rate">100 Créditos = R$ 1,00 de Desconto</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Créditos Disponíveis: <span id="display-credits">150</span></p>
+                        <div style="margin: 1.5rem 0; height: 1px; background: rgba(212,175,55,0.3);"></div>
+                        <p style="color: var(--text-primary); margin-bottom: 0.5rem;">Desconto Atual</p>
+                        <div class="conversion-value" id="display-discount">R$ 1,50</div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); text-align: center;">
+                        Use este desconto nos estabelecimentos parceiros: Pousada Isaura, Jiquitaia, Paulinho's Bar e outros.
+                    </p>
+                </div>
+                <div class="painel-section" id="tab-conquistas">
+                    <p style="text-align: center; color: var(--text-secondary);">Em breve suas medalhas e troféus aparecerão aqui.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="command-palette-modal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <input type="text" id="command-input" placeholder="Digite para buscar..." style="width: 100%; background: var(--card-bg); border: 2px solid rgba(212, 175, 55, 0.3); color: var(--text-primary); padding: 1rem; font-size: 1.2rem; border-radius: 15px; margin-bottom: 1.5rem; outline: none;">
+            <div id="command-results" style="max-height: 400px; overflow-y: auto;">
+                <!-- Results will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPORT WIDGETS -->
+    <button class="support-toggle-btn" id="support-toggle-btn">💬</button>
+    <div class="support-sidebar" id="support-sidebar">
+        <div class="chat-header">
+            <h3><span>🤖</span> Assistente Morpará</h3>
+            <button class="chat-close-btn" id="support-close-btn">×</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-message bot">
+                Olá! Eu sou a IA do Portal. Como posso te ajudar a descobrir Morpará hoje?
+            </div>
+        </div>
+        <div class="chat-suggestions">
+            <button class="suggestion-btn" data-msg="Como reservar?">Como reservar?</button>
+            <button class="suggestion-btn" data-msg="Melhor época?">Melhor época?</button>
+            <button class="suggestion-btn" data-msg="Pontos turísticos">Pontos turísticos</button>
+            <button class="suggestion-btn" data-msg="Onde comer?">Onde comer?</button>
+        </div>
+        <div class="chat-footer">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Digite sua dúvida...">
+            <button class="chat-send-btn" id="chat-send-btn">➤</button>
+        </div>
+    </div>
+
+    <div class="accessibility-widget">
+        <button class="accessibility-toggle" id="accessibility-toggle">♿</button>
+        <div class="accessibility-menu" id="accessibility-menu">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1);">
+                <span>Aumentar Texto</span>
+                <div class="toggle-switch" id="toggle-text-size"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
+                <span>Alto Contraste</span>
+                <div class="toggle-switch" id="toggle-contrast"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // ============================================
+        // DADOS DA APLICAÇÃO
+        // ============================================
+        const sectionsData = [
+            {
+                id: 'historia', title: 'Nosso Legado', subtitle: 'Uma história escrita pelas águas do Velho Chico',
+                cards: [
+                    { id: 'historia-origem', category: 'História', title: 'Rancho Velho', description: 'Morpará nasceu do antigo "Rancho Velho", um refúgio sagrado para tropeiros que cruzavam o majestoso São Francisco.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.30_uic9ff.jpg' },
+                    { id: 'historia-emancipacao', category: 'Marco', title: 'Emancipação', description: 'Em 16 de Julho de 1962, Morpará conquista sua autonomia, escrevendo um novo capítulo de desenvolvimento e prosperidade.', badge: '1962', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/IMG-20251004-WA0040_azkbjv.jpg' },
+                    { id: 'historia-povo', category: 'Cultura', title: 'Povo Ribeirinho', description: 'Gente guerreira e acolhedora, cuja vida é moldada pelo ritmo do rio, com suas histórias, crenças e tradições.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/IMG-20251004-WA0027_tzprns.jpg' },
+                ]
+            },
+            {
+                id: 'turisticos', title: 'O Que Fazer', subtitle: 'Descubra as maravilhas naturais e culturais de Morpará',
+                cards: [
+                    { id: 'turistico-rio', category: 'Natureza', title: 'Rio São Francisco', description: 'Navegue por águas serenas, contemple o pôr do sol dourado e sinta a energia pulsante do Velho Chico.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/Imagem_do_WhatsApp_de_2025-10-26_%C3%A0_s_23.12.53_817957ac_yb7vlw.jpg' },
+                    { id: 'turistico-serra', category: 'Aventura', title: 'Serra de Morpará', description: 'Trilhas, vistas panorâmicas e a natureza em seu estado mais puro. Um convite para os amantes do ecoturismo.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.34_g9ch9y.jpg' },
+                    { id: 'turistico-pracas', category: 'Cultura Local', title: 'Praças Históricas', description: 'O coração da cidade, onde a comunidade se encontra, as histórias são contadas e a cultura local floresce.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/images_f4sgje.jpg' },
+                ]
+            },
+            {
+                id: 'hospedagem', title: 'Onde Ficar', subtitle: 'Conforto e hospitalidade para sua estadia',
+                cards: [
+                    { id: 'hospedagem-carneiro', category: 'Pousada', title: 'Pousada Carneiro', description: 'Aconchego e tradição para um descanso merecido.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.37_jflclc.jpg' },
+                    { id: 'hospedagem-carlito', category: 'Chácara', title: 'Chácara Carlito', description: 'Tranquilidade e contato com a natureza. Pacotes mensais especiais para turistas.', price: '~ R$ 400,00 (Pacote)', rawPrice: 400, priceType: 'package', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/WhatsApp_Image_2025-11-14_at_17.58.22_xzvxfu.jpg' },
+                    { id: 'hospedagem-saopedro', category: 'Hotel', title: 'Hotel São Pedro', description: 'Localização central e conforto. Ideal para quem quer praticidade.', price: 'Diária: R$ 60,00', rawPrice: 60, priceType: 'night', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.38_tjwhf8.jpg' },
+                    { id: 'hospedagem-isaura', category: 'Pousada & Restaurante', title: 'Pousada Isaura', description: 'Hospedagem e sabor em um só lugar. Construída com carinho pela família.', price: 'Diária: R$ 60 - R$ 80', rawPrice: 70, priceType: 'night', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763476062/WhatsApp_Image_2025-11-17_at_13.18.23_grrana.jpg' },
+                ]
+            },
+            {
+                id: 'gastronomia', title: 'Sabores da Terra', subtitle: 'Uma viagem pela culinária ribeirinha',
+                cards: [
+                    { id: 'gastro-jiquitaia', category: 'Bar & Restaurante', title: 'Bar e Restaurante Jiquitaia', description: 'O melhor da culinária regional. Domingo é dia de casa cheia!', price: 'Drinks: R$ 25,00', tip: 'Dica: Almoce aqui para uma experiência completa.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.36_ff7mdf.jpg' },
+                    { id: 'gastro-paulinho', category: 'Bar', title: 'Paulinho\'s Bar', description: 'Ponto de encontro animado, especialmente aos sábados.', price: 'Drinks: R$ 30,00', tip: 'Dica: Aproveite para tomar um banho de rio.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763476062/WhatsApp_Image_2025-11-17_at_13.17.53_vvnegl.jpg' },
+                    { id: 'gastro-edilson', category: 'Bar', title: 'Edilson Bar', description: 'Ambiente descontraído para curtir o domingo com drinks acessíveis.', price: 'Drinks: R$ 20,00', tip: 'Dica: Visite a sorveteria próxima.', imageUrl: 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763591120/IMG-20251119-WA0038_wzuijp.jpg' },
+                ]
+            }
+        ];
+
+        const quickViewDetails = {
+            'historia-origem': {
+                title: 'Rancho Velho',
+                description: 'No coração do sertão baiano, às margens do Velho Chico, surgiu um ponto de descanso para tropeiros e viajantes. Este local, conhecido como "Rancho Velho", era mais que um abrigo; era um oásis de hospitalidade, onde histórias eram trocadas e amizades forjadas. Foi dessa semente de encontros que brotou a cidade de Morpará, carregando em seu DNA a herança da resiliência e do acolhimento.',
+                images: [
+                    'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.30_uic9ff.jpg',
+                    'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395497/IMG-20251004-WA0030_znbzua.jpg'
+                ]
+            },
+            'historia-emancipacao': {
+                title: 'A Emancipação Política',
+                description: 'O dia 16 de julho de 1962 marca a data em que Morpará se tornou independente do município de Brotas de Macaúbas. Esta conquista foi um divisor de águas, permitindo que a cidade traçasse seu próprio destino, investindo em seu povo e em seu potencial. A emancipação é celebrada anualmente com orgulho, relembrando a luta e a visão daqueles que acreditaram no futuro de Morpará.',
+                images: [
+                    'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/IMG-20251004-WA0040_azkbjv.jpg',
+                    'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0028_m2tswz.jpg'
+                ]
+            },
+            'historia-povo': {
+                title: 'Povo Ribeirinho',
+                description: 'Gente guerreira e acolhedora, cuja vida é moldada pelo ritmo do rio, com suas histórias, crenças e tradições. A cultura ribeirinha é rica em contos, artesanato e uma culinária que celebra os presentes do Velho Chico.',
+                images: [
+                    'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/IMG-20251004-WA0027_tzprns.jpg',
+                    'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/IMG-20251004-WA0027_tzprns.jpg'
+                ]
+            },
+            'turistico-rio': {
+                title: 'Rio São Francisco',
+                description: 'O "Rio da Integração Nacional" é a alma de Morpará. Suas águas não apenas sustentam a vida, mas também oferecem cenários de beleza ímpar. Passeios de barco, pesca esportiva e o simples ato de contemplar o pôr do sol em suas margens são experiências que conectam o visitante à essência do sertão. É um convite à contemplação e ao respeito pela natureza.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/Imagem_do_WhatsApp_de_2025-10-26_%C3%A0_s_23.12.53_817957ac_yb7vlw.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395497/Imagem_do_WhatsApp_de_2025-10-26_%C3%A0_s_23.12.53_126924d3_ymzfoq.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395497/IMG-20251004-WA0030_znbzua.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/IMG-20251004-WA0027_tzprns.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395497/Imagem_do_WhatsApp_de_2025-10-26_%C3%A0_s_23.12.53_126924d3_ymzfoq.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395497/Imagem_do_WhatsApp_de_2025-10-26_%C3%A0_s_23.12.53_62b2b31f_uddcjq.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/Imagem_do_WhatsApp_de_2025-10-26_%C3%A0_s_23.12.53_817957ac_yb7vlw.jpg']
+            },
+            'turistico-serra': {
+                title: 'Serra de Morpará',
+                description: 'Imponente e misteriosa, a Serra de Morpará guarda tesouros naturais. Suas trilhas levam a mirantes com vistas de tirar o fôlego, onde o horizonte se funde com o sertão. É o lugar perfeito para aventureiros, fotógrafos e todos que buscam uma conexão mais profunda com a natureza e um desafio revigorante.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.34_g9ch9y.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/IMG-20251004-WA0040_azkbjv.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0036_yrjlit.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0033_gpcjfd.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0028_m2tswz.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0028_m2tswz.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/Imagem_do_WhatsApp_de_2025-10-26_%C3%A0_s_23.12.52_6b206e93_fv6v6s.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395497/Imagem_do_WhatsApp_de_2025-10-26_%C3%A0_s_23.12.53_49090db5_m0eogz.jpg']
+            },
+            'turistico-pracas': {
+                title: 'Praças Históricas',
+                description: 'As praças de Morpará são palcos a céu aberto da vida cotidiana. Pontos de encontro, de lazer e de celebração, elas contam a história da cidade através de seus monumentos e da alegria de sua gente. Visitar as praças é sentir o pulso da comunidade e participar de sua vibrante rotina.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/images_f4sgje.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/IMG-20251004-WA0032_bm6tw8.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/IMG-20251004-WA0031_a80uw2.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/IMG-20251004-WA0042_t5tsaz.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/IMG-20251004-WA0043_tc5z3o.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/IMG-20251004-WA0041_vhdkrr.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/IMG-20251004-WA0038_j5qr9m.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/IMG-20251004-WA0038_j5qr9m.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0037_eyz18k.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0036_yrjlit.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0034_u71kgx.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395499/IMG-20251004-WA0033_gpcjfd.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/IMG-20251004-WA0032_bm6tw8.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395498/IMG-20251004-WA0031_a80uw2.jpg', 'https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395497/IMG-20251004-WA0029_hnowwr.jpg']
+            },
+            'hospedagem-carneiro': {
+                title: 'Pousada Carneiro',
+                description: 'Aconchego e tradição para um descanso merecido. A Pousada Carneiro oferece um ambiente familiar e confortável, ideal para relaxar após um dia explorando as belezas de Morpará.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.37_jflclc.jpg']
+            },
+            'hospedagem-carlito': {
+                title: 'Chácara Carlito',
+                description: 'Uma chácara herdada dos pais que se transformou em um refúgio para a pesca. O diferencial aqui é o pacote para turistas, que custa em média R$ 400,00 e inclui estadia e barco. Recomendado especialmente para quem ama pescar.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395500/WhatsApp_Image_2025-11-14_at_17.58.22_xzvxfu.jpg']
+            },
+            'hospedagem-saopedro': {
+                title: 'Hotel São Pedro',
+                description: 'Herdado dos pais, este hotel mantém a tradição de hospitalidade. Com diárias a R$ 60,00, é uma opção acessível e bem localizada. A recomendação local é aproveitar a estadia para passear na praça da cidade.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.38_tjwhf8.jpg']
+            },
+            'hospedagem-isaura': {
+                title: 'Pousada Isaura',
+                description: 'Um empreendimento construído pela proprietária e seu marido. A diária varia entre R$ 60,00 e R$ 80,00. Além do descanso, não deixe de curtir uma festa no bar e restaurante da pousada, é a recomendação da casa!',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763476062/WhatsApp_Image_2025-11-17_at_13.18.23_grrana.jpg']
+            },
+            'gastro-jiquitaia': {
+                title: 'Bar e Restaurante Jiquitaia',
+                description: 'O dia mais movimentado é o Domingo. Com drinks na faixa de R$ 25,00, é o lugar perfeito para almoçar e saborear a culinária local com uma vista incrível.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763395501/WhatsApp_Image_2025-11-14_at_17.58.36_ff7mdf.jpg']
+            },
+            'gastro-paulinho': {
+                title: 'Paulinho\'s Bar',
+                description: 'O Sábado é o dia de maior agito! Os drinks custam R$ 30,00. A grande dica aqui é aproveitar a localização para tomar um refrescante banho de rio.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763476062/WhatsApp_Image_2025-11-17_at_13.17.53_vvnegl.jpg']
+            },
+            'gastro-edilson': {
+                title: 'Edilson Bar',
+                description: 'Domingo é o dia forte da casa. Com drinks a R$ 20,00, é uma opção econômica e divertida. A recomendação especial é aproveitar e visitar a sorveteria nas proximidades.',
+                images: ['https://res.cloudinary.com/dz8pnkfxd/image/upload/v1763591120/IMG-20251119-WA0038_wzuijp.jpg']
+            }
+        };
+
+        // ============================================
+        // ELEMENTOS DOM
+        // ============================================
+        const preloader = document.getElementById('preloader');
+        const sectionsContainer = document.getElementById('sections-container');
+        const customCursor = document.querySelector('.custom-cursor');
+        const mainHeader = document.getElementById('main-header');
+        const quickViewModal = document.getElementById('quick-view-modal');
+        
+        // ============================================
+        // FUNÇÕES DE RENDERIZAÇÃO
+        // ============================================
+        const createCardHTML = (card) => `
+            <div class="premium-card" data-id="${card.id}" role="button" tabindex="0" aria-label="Ver detalhes sobre ${card.title}">
+                <div class="card-image-container">
+                    ${card.imageUrl ? `<img src="${card.imageUrl}" alt="${card.title}" class="card-image">` : `<div class="card-image-placeholder">${card.title}</div>`}
+                </div>
+                ${card.badge ? `<div class="card-badge">${card.badge}</div>` : ''}
+                <div class="card-content">
+                    <p class="card-category">${card.category}</p>
+                    <h3 class="card-title">${card.title}</h3>
+                    <p class="card-description">${card.description}</p>
+                    ${card.price ? `<p class="card-price">${card.price}</p>` : ''}
+                    ${card.tip ? `<div class="card-tip"><strong>Dica:</strong> ${card.tip}</div>` : ''}
+                    <button class="btn-details">Ver Mais</button>
+                </div>
+            </div>`;
+
+        const createSectionHTML = (section) => `
+            <section class="section" id="${section.id}">
+                <div class="section-header">
+                    <h2 class="section-title">${section.title}</h2>
+                    <p class="section-subtitle">${section.subtitle}</p>
+                </div>
+                <div class="cards-grid">
+                    ${section.cards.map(createCardHTML).join('')}
+                </div>
+            </section>`;
+
+        // ============================================
+        // INICIALIZAÇÃO E LÓGICA
+        // ============================================
+        
+        // --- Preloader ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+            }, 500);
+        });
+
+        // --- Renderizar Seções ---
+        sectionsContainer.innerHTML = sectionsData.map(createSectionHTML).join('');
+
+        // --- Custom Cursor ---
+        if (window.matchMedia("(min-width: 769px)").matches) {
+            window.addEventListener('mousemove', e => {
+                customCursor.style.left = `${e.clientX}px`;
+                customCursor.style.top = `${e.clientY}px`;
+            });
+            document.querySelectorAll('a, button, .premium-card, .hotspot, .toggle-switch').forEach(el => {
+                el.addEventListener('mouseenter', () => customCursor.classList.add('hover'));
+                el.addEventListener('mouseleave', () => customCursor.classList.remove('hover'));
+            });
+        }
+
+        // --- Animações de Scroll ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.section-header, .premium-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+        
+        // --- Header Hide/Show ---
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            if (lastScrollY < window.scrollY && window.scrollY > 100) {
+                mainHeader.classList.add('hidden');
+            } else {
+                mainHeader.classList.remove('hidden');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // --- Credits System ---
+        let userCredits = 150; // Exemplo inicial
+        
+        function updateCreditsDisplay() {
+            const discountValue = (userCredits / 100).toFixed(2);
+            document.getElementById('perolas-count').textContent = userCredits;
+            document.getElementById('display-credits').textContent = userCredits;
+            document.getElementById('display-discount').textContent = `R$ ${discountValue.replace('.', ',')}`;
+            document.getElementById('user-points-display').textContent = userCredits;
+            document.getElementById('user-discount-display').textContent = discountValue.replace('.', ',');
+        }
+
+        // --- Modais ---
+        const openModal = (modal) => modal.classList.add('active');
+        const closeModal = (modal) => modal.classList.remove('active');
+        
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal);
+                }
+            });
+            modal.querySelector('.modal-close').addEventListener('click', () => closeModal(modal));
+        });
+
+        // BOOKING LOGIC
+        const bookingSection = document.getElementById('booking-section');
+        const restaurantContactSection = document.getElementById('restaurant-contact-section');
+        const checkInInput = document.getElementById('check-in');
+        const checkOutInput = document.getElementById('check-out');
+        const usePointsCheckbox = document.getElementById('use-points');
+        const confirmBookingBtn = document.getElementById('confirm-booking-btn');
+        let currentCardData = null;
+
+        const openQuickView = (id) => {
+            const card = sectionsData.flatMap(s => s.cards).find(c => c.id === id);
+            const details = quickViewDetails[id] || card;
+            if (!details) return;
+            
+            currentCardData = card; // Store for booking logic
+            
+            document.getElementById('quick-view-title').textContent = details.title;
+            document.getElementById('quick-view-description').textContent = details.description || "Mais detalhes em breve.";
+            
+            const gallery = document.getElementById('quick-view-gallery');
+            gallery.innerHTML = '';
+            
+            // Logic for Single Image vs Grid
+            if (details.images && details.images.length > 0) {
+                gallery.style.display = details.images.length === 1 ? 'flex' : 'grid';
+                if (details.images.length === 1) {
+                    gallery.classList.add('single-view');
+                } else {
+                    gallery.classList.remove('single-view');
+                }
+
+                details.images.forEach(imgUrl => {
+                    const item = document.createElement('div');
+                    item.className = 'modal-gallery-item';
+                    item.innerHTML = `<img src="${imgUrl}" alt="Galeria de ${details.title}">`;
+                    gallery.appendChild(item);
+                });
+            } else {
+                 gallery.style.display = 'none';
+            }
+            
+            // Logic for Booking Section vs Restaurant Contact
+            if (id.startsWith('gastro-')) {
+                bookingSection.style.display = 'none';
+                restaurantContactSection.style.display = 'block';
+            } else if (card && card.rawPrice) {
+                bookingSection.style.display = 'block';
+                restaurantContactSection.style.display = 'none';
+                
+                document.getElementById('unit-price').textContent = `R$ ${card.rawPrice},00`;
+                
+                // Reset inputs
+                checkInInput.value = '';
+                checkOutInput.value = '';
+                usePointsCheckbox.checked = false;
+                calculateTotal();
+
+                // Handle Package vs Daily
+                if (card.priceType === 'package') {
+                    document.getElementById('duration-row').style.display = 'none';
+                    document.getElementById('date-inputs').style.display = 'block'; // Or hide if it's fixed dates
+                } else {
+                    document.getElementById('duration-row').style.display = 'flex';
+                    document.getElementById('date-inputs').style.display = 'block';
+                }
+            } else {
+                bookingSection.style.display = 'none';
+                restaurantContactSection.style.display = 'none';
+            }
+            
+            openModal(quickViewModal);
+        };
+
+        function calculateTotal() {
+            if (!currentCardData || !currentCardData.rawPrice) return;
+            
+            let days = 1;
+            const start = new Date(checkInInput.value);
+            const end = new Date(checkOutInput.value);
+            
+            if (checkInInput.value && checkOutInput.value && end > start) {
+                const diffTime = Math.abs(end - start);
+                days = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+            }
+            
+            document.getElementById('duration-days').textContent = days;
+            
+            // If package, price is fixed per unit (assuming 1 unit for now)
+            // If daily, price * days
+            let baseTotal = currentCardData.priceType === 'package' ? currentCardData.rawPrice : (currentCardData.rawPrice * days);
+            
+            let discount = 0;
+            if (usePointsCheckbox.checked) {
+                discount = userCredits / 100;
+                document.getElementById('discount-row').style.display = 'flex';
+                document.getElementById('discount-value').textContent = `- R$ ${discount.toFixed(2).replace('.', ',')}`;
+            } else {
+                document.getElementById('discount-row').style.display = 'none';
+            }
+            
+            let finalTotal = Math.max(0, baseTotal - discount);
+            document.getElementById('total-price').textContent = `R$ ${finalTotal.toFixed(2).replace('.', ',')}`;
+        }
+
+        checkInInput.addEventListener('change', calculateTotal);
+        checkOutInput.addEventListener('change', calculateTotal);
+        usePointsCheckbox.addEventListener('change', calculateTotal);
+        
+        confirmBookingBtn.addEventListener('click', () => {
+            if (!checkInInput.value || !checkOutInput.value) {
+                showToast('Por favor, selecione as datas.');
+                return;
+            }
+            
+            if (usePointsCheckbox.checked) {
+                userCredits = 0; // Deduct points logic (simplified)
+                updateCreditsDisplay();
+                usePointsCheckbox.checked = false;
+            }
+            
+            closeModal(quickViewModal);
+            showToast(`Reserva confirmada em ${currentCardData.title}!`);
+        });
+
+        sectionsContainer.addEventListener('click', (e) => {
+            const card = e.target.closest('.premium-card');
+            if (card) {
+                openQuickView(card.dataset.id);
+            }
+        });
+
+        document.querySelectorAll('.hotspot').forEach(hotspot => {
+            hotspot.addEventListener('click', () => openQuickView(hotspot.dataset.id));
+        });
+
+        // --- Login Logic ---
+        let isLoggedIn = false; // Simulação
+        const userBtn = document.getElementById('user-btn');
+        const loginModal = document.getElementById('login-modal');
+        const painelModal = document.getElementById('painel-viajante-modal');
+        
+        userBtn.addEventListener('click', () => {
+            if (isLoggedIn) {
+                openModal(painelModal);
+            } else {
+                openModal(loginModal);
+            }
+        });
+
+        // Auth Tabs Logic
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authSections = {
+            'login-section': document.getElementById('login-section'),
+            'register-section': document.getElementById('register-section'),
+            'recovery-section': document.getElementById('recovery-section')
+        };
+
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active form tabs
+                authTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Hide all sections
+                Object.values(authSections).forEach(section => {
+                    section.classList.remove('visible-section');
+                    section.classList.add('hidden-section');
+                });
+
+                // Show target
+                const targetId = tab.dataset.target;
+                authSections[targetId].classList.remove('hidden-section');
+                authSections[targetId].classList.add('visible-section');
+            });
+        });
+
+        // Recovery Links logic
+        document.getElementById('link-forgot').addEventListener('click', () => {
+            Object.values(authSections).forEach(s => s.classList.add('hidden-section'));
+            authSections['recovery-section'].classList.remove('hidden-section');
+            authSections['recovery-section'].classList.add('visible-section');
+        });
+
+        document.getElementById('link-back-login').addEventListener('click', () => {
+            Object.values(authSections).forEach(s => s.classList.add('hidden-section'));
+            authSections['login-section'].classList.remove('hidden-section');
+            authSections['login-section'].classList.add('visible-section');
+            authTabs[0].click(); // Reset tab visual
+        });
+
+        // Form submissions (Mock)
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            isLoggedIn = true;
+            closeModal(loginModal);
+            showToast('Login realizado com sucesso!');
+            updateCreditsDisplay(); // Atualiza pontos ao logar
+            // Open panel automatically after login for UX
+            setTimeout(() => openModal(painelModal), 500);
+        });
+        
+        // Painel Tabs Logic
+        const painelTabs = document.querySelectorAll('.painel-tab');
+        const painelSections = document.querySelectorAll('.painel-section');
+        painelTabs.forEach(tab => {
+             tab.addEventListener('click', () => {
+                 painelTabs.forEach(t => t.classList.remove('active'));
+                 tab.classList.add('active');
+                 const target = tab.dataset.tab;
+                 painelSections.forEach(sec => sec.classList.remove('active'));
+                 document.getElementById(`tab-${target}`).classList.add('active');
+             });
+        });
+        
+        updateCreditsDisplay();
+
+        // --- Acessibilidade ---
+        const accessibilityToggle = document.getElementById('accessibility-toggle');
+        const accessibilityMenu = document.getElementById('accessibility-menu');
+        const toggleTextSize = document.getElementById('toggle-text-size');
+        const toggleContrast = document.getElementById('toggle-contrast');
+
+        accessibilityToggle.addEventListener('click', () => {
+            accessibilityMenu.classList.toggle('active');
+        });
+        
+        toggleTextSize.addEventListener('click', () => {
+            document.documentElement.classList.toggle('large-text');
+            toggleTextSize.classList.toggle('active');
+        });
+
+        toggleContrast.addEventListener('click', () => {
+            document.documentElement.classList.toggle('high-contrast');
+            toggleContrast.classList.toggle('active');
+        });
+        
+        // --- Toast ---
+        const showToast = (message) => {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        };
+        
+        // --- Command Palette (Real Search Logic) ---
+        const commandPaletteModal = document.getElementById('command-palette-modal');
+        const commandInput = document.getElementById('command-input');
+        const commandResults = document.getElementById('command-results');
+
+        // Flatten Data for Searching
+        const allSearchableItems = sectionsData.flatMap(section => section.cards.map(card => ({
+            id: card.id,
+            title: card.title,
+            category: card.category,
+            description: card.description,
+            icon: section.id === 'historia' ? '📜' : (section.id === 'turisticos' ? '🗺️' : (section.id === 'hospedagem' ? '🛏️' : '🍽️'))
+        })));
+
+        function renderSearchResults(results) {
+            commandResults.innerHTML = '';
+            if (results.length === 0) {
+                commandResults.innerHTML = '<div style="text-align:center; color:var(--text-secondary); padding:1rem;">Nenhum resultado encontrado.</div>';
+                return;
+            }
+            
+            results.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'search-result-item';
+                div.innerHTML = `
+                    <div class="search-result-icon">${item.icon}</div>
+                    <div class="search-result-info">
+                        <h4>${item.title}</h4>
+                        <p>${item.category}</p>
+                    </div>
+                `;
+                div.addEventListener('click', () => {
+                    closeModal(commandPaletteModal);
+                    openQuickView(item.id);
+                });
+                commandResults.appendChild(div);
+            });
+        }
+
+        commandInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (query.length === 0) {
+                commandResults.innerHTML = '';
+                return;
+            }
+            const filtered = allSearchableItems.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.description.toLowerCase().includes(query) ||
+                item.category.toLowerCase().includes(query)
+            );
+            renderSearchResults(filtered);
+        });
+
+        document.getElementById('open-command-palette-btn').addEventListener('click', () => {
+            openModal(commandPaletteModal);
+            commandInput.value = '';
+            commandResults.innerHTML = '<div style="text-align:center; color:var(--text-secondary); padding:1rem;">Comece a digitar para buscar...</div>';
+            setTimeout(() => commandInput.focus(), 100);
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                openModal(commandPaletteModal);
+                commandInput.value = '';
+                setTimeout(() => commandInput.focus(), 100);
+            }
+        });
+
+        // --- Support Sidebar (AI Chat Logic) ---
+        const supportToggleBtn = document.getElementById('support-toggle-btn');
+        const supportSidebar = document.getElementById('support-sidebar');
+        const supportCloseBtn = document.getElementById('support-close-btn');
+        const chatInput = document.getElementById('chat-input');
+        const chatSendBtn = document.getElementById('chat-send-btn');
+        const chatBody = document.getElementById('chat-body');
+        const suggestionBtns = document.querySelectorAll('.suggestion-btn');
+
+        function toggleSidebar() {
+            supportSidebar.classList.toggle('open');
+        }
+
+        supportToggleBtn.addEventListener('click', toggleSidebar);
+        supportCloseBtn.addEventListener('click', toggleSidebar);
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `chat-message ${sender}`;
+            div.textContent = text;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function handleUserMessage(msg) {
+            if (!msg.trim()) return;
+            addMessage(msg, 'user');
+            chatInput.value = '';
+
+            // Simulate AI Response
+            setTimeout(() => {
+                let response = "Ainda estou aprendendo! Tente perguntar sobre hotéis, comida ou pontos turísticos.";
+                const lowerMsg = msg.toLowerCase();
+
+                if (lowerMsg.includes('reserva') || lowerMsg.includes('reservar')) {
+                    response = "Você pode fazer reservas clicando no botão 'Ver Mais' nos cards de hotéis e pousadas. Temos integração direta!";
+                } else if (lowerMsg.includes('comer') || lowerMsg.includes('restaurante')) {
+                    response = "Recomendo experimentar o Bar e Restaurante Jiquitaia para um almoço regional incrível, ou o Paulinho's Bar para curtir a beira do rio.";
+                } else if (lowerMsg.includes('época') || lowerMsg.includes('quando ir')) {
+                    response = "Morpará é linda o ano todo! Mas os meses de Junho (São João) e Julho (Aniversário da Cidade) são muito festivos.";
+                } else if (lowerMsg.includes('preço') || lowerMsg.includes('valor')) {
+                    response = "Nossos preços são acessíveis! Pousadas a partir de R$60 a diária. Confira os detalhes na seção de Hospedagem.";
+                } else if (lowerMsg.includes('turismo') || lowerMsg.includes('fazer')) {
+                    response = "Não deixe de visitar a Serra de Morpará para uma vista incrível e, claro, fazer um passeio de barco no Velho Chico.";
+                }
+
+                addMessage(response, 'bot');
+            }, 800);
+        }
+
+        chatSendBtn.addEventListener('click', () => handleUserMessage(chatInput.value));
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleUserMessage(chatInput.value);
+        });
+
+        suggestionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                handleUserMessage(btn.dataset.msg);
+            });
+        });
+
+    });
+    </script>
+</body>
+</html>
